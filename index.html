@@ -1405,7 +1405,7 @@ function pintarContacto(){
     <div class="h"><h2>WhatsApp</h2></div>${bloqueWA()}
     <div class="h" style="margin-top:22px"><h2>Síguenos</h2></div>${bloqueRedes()}
     <div class="h" style="margin-top:22px"><h2>Correo</h2></div>
-    <div class="clist">${[['Información general',CONTACTO.correo],['Estados Unidos',CONTACTO.correoUSA],['Venezuela',CONTACTO.correoVE],['Administración, pagos y facturas',CONTACTO.correoAdmin]].map(([t,m])=>`<a href="mailto:${m}"><span class="ci">${ICS.mail}</span><div><b>${t}</b><small>${m}</small></div><span class="arr">›</span></a>`).join('')}</div>
+    <div class="clist">${[['Información general','Para cualquier consulta',CONTACTO.correo],['¿Estás en Venezuela?','Habla con alguien de nuestro equipo en Venezuela',CONTACTO.correoVE],['¿Estás en Estados Unidos?','Habla con alguien de nuestro equipo en Estados Unidos',CONTACTO.correoUSA],['Temas administrativos','Pagos, facturas y documentos',CONTACTO.correoAdmin]].map(([t,d,m])=>`<a href="mailto:${m}"><span class="ci">${ICS.mail}</span><div><b>${t}</b><small style="display:block">${d}</small><small style="display:block;color:var(--blue);font-weight:700">${m}</small></div><span class="arr">›</span></a>`).join('')}</div>
     <div class="h" style="margin-top:22px"><h2>Nuestras oficinas</h2></div>
     <div class="clist">
       <a href="${mapa('43 E 17th St, St. Cloud, FL 34769')}" target="_blank" rel="noopener"><span class="ci">${ICS.pin}</span><div><b>St. Cloud, Florida</b><small>43 E 17th St, St. Cloud, FL 34769</small></div><span class="arr">›</span></a>
