@@ -748,6 +748,7 @@ nav .wa svg{stroke:#1FA855}
       <div class="field reg"><label>WhatsApp</label><input id="rWa" type="tel" placeholder="+58 4xx xxx xxxx" autocomplete="tel"></div>
       <div class="field"><label>Correo</label><input id="rMail" type="email" required autocomplete="email"></div>
       <div class="field"><label>Contraseña</label><div class="pw"><input id="rPass" type="password" required minlength="6"><button type="button" aria-label="Ver contraseña" onclick="const i=$('#rPass');const v=i.type==='password';i.type=v?'text':'password';this.innerHTML=v?OJO_NO:OJO"></button></div></div>
+      <p id="olvido" style="display:none;text-align:right;margin:-6px 0 14px;font-size:13px"><a onclick="olvideClave()" style="color:var(--blue);font-weight:700;cursor:pointer">¿Olvidaste tu contraseña?</a></p>
       <div class="field reg"><label>¿Dónde la recibes?</label><select id="rCiudad"><option>Caracas</option><option>Margarita</option><option>Otra ciudad de Venezuela</option></select></div>
       <div class="field reg"><label>Eres…</label><select id="rTipo"><option>Comprador para mí</option><option>Compro para revender</option><option>Concesionario o rent a car</option></select></div>
       <button class="btn gold" type="submit" id="authBtn">Crear mi cuenta</button>
@@ -756,6 +757,17 @@ nav .wa svg{stroke:#1FA855}
   </div>
 </div>
 
+
+<div class="modal" id="m-clave" onclick="if(event.target===this)cerrar('clave')">
+  <div class="sheet">
+    <h2>Crea tu nueva contraseña</h2>
+    <p class="lead">Escríbela y guárdala. Con ella entras desde ahora.</p>
+    <form onsubmit="guardarClave(event)">
+      <div class="field"><label>Nueva contraseña</label><div class="pw"><input id="nPass" type="password" required minlength="6" autocomplete="new-password"><button type="button" aria-label="Ver contraseña" onclick="const i=$('#nPass');const v=i.type==='password';i.type=v?'text':'password';this.innerHTML=v?OJO_NO:OJO"></button></div></div>
+      <button class="btn gold" type="submit" id="claveBtn">Guardar mi contraseña</button>
+    </form>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 <div class="inst" id="inst" onclick="if(event.target===this)cerrarInstalar()"><div class="card" id="instCard"></div></div>
@@ -844,6 +856,7 @@ function guardar(){ try{localStorage.setItem('i2u',JSON.stringify(usuario));loca
 /* ===== BASE DE DATOS (Supabase) ===== */
 const SB_URL='https://qgwvrtcoyjwjshgzhrau.supabase.co', SB_KEY='sb_publishable_PM6WQeZvIvzA9tRkbmZrWw_UQo-natU';
 let sb=null; try{ if(window.supabase) sb=window.supabase.createClient(SB_URL,SB_KEY); }catch(e){ sb=null; }
+try{ if(sb) sb.auth.onAuthStateChange(ev=>{ if(ev==='PASSWORD_RECOVERY') setTimeout(()=>abrir('clave'),300); }); }catch(e){}
 /* Aviso automático al correo de Anyi (FormSubmit) */
 function avisarAnyi(asunto,datos){
   try{ fetch('https://formsubmit.co/ajax/importa2desdeusa@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.assign({_subject:asunto,_template:'table',_captcha:'false'},datos))}).catch(()=>{}); }catch(e){}
@@ -1249,7 +1262,24 @@ function pintarPerfil(){
 }
 /* ===== CUENTAS (Supabase; si no hay conexión, queda en el teléfono) ===== */
 let modo='reg';
-function modoAuth(m){modo=m;$('#tabReg').classList.toggle('on',m==='reg');$('#tabIn').classList.toggle('on',m==='in');document.querySelectorAll('.field.reg').forEach(f=>f.style.display=m==='reg'?'':'none');$('#authTitle').textContent=m==='reg'?'Crea tu cuenta':'Bienvenido de nuevo';$('#authBtn').textContent=m==='reg'?'Crear mi cuenta':'Entrar';}
+function modoAuth(m){modo=m;$('#tabReg').classList.toggle('on',m==='reg');$('#tabIn').classList.toggle('on',m==='in');document.querySelectorAll('.field.reg').forEach(f=>f.style.display=m==='reg'?'':'none');$('#authTitle').textContent=m==='reg'?'Crea tu cuenta':'Bienvenido de nuevo';$('#authBtn').textContent=m==='reg'?'Crear mi cuenta':'Entrar';$('#olvido').style.display=m==='in'?'':'none';}
+async function olvideClave(){
+  const mail=$('#rMail').value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(mail)){toast('Escribe tu correo arriba y vuelve a tocar "¿Olvidaste tu contraseña?"');$('#rMail').focus();return}
+  if(!sb){toast('No hay conexión con el servidor. Intenta de nuevo.');return}
+  const {error}=await sb.auth.resetPasswordForEmail(mail,{redirectTo:location.origin+location.pathname});
+  avisarAnyi('Cliente pidió cambiar su contraseña',{Correo:mail,Resultado:error?('Error: '+(error.message||'')):'Correo enviado'});
+  if(error){toast('No pudimos enviar el correo. Escríbenos por WhatsApp y te ayudamos.');return}
+  toast('Te enviamos un correo para crear una contraseña nueva. Revisa también la carpeta de spam.');
+}
+async function guardarClave(e){
+  e.preventDefault(); const pass=$('#nPass').value, b=$('#claveBtn');
+  if(pass.length<6){toast('La contraseña debe tener al menos 6 caracteres');return}
+  b.disabled=true; const {error}=await sb.auth.updateUser({password:pass}); b.disabled=false;
+  if(error){toast(msgError(error));return}
+  cerrar('clave'); try{history.replaceState(null,'',location.pathname)}catch(_){}
+  await cargarCuenta(); toast('¡Listo! Tu contraseña nueva ya quedó guardada.');
+}
 function msgError(e){const m=((e&&e.message)||'').toLowerCase(); if(m.includes('invalid login'))return 'Correo o contraseña incorrectos'; if(m.includes('already')||m.includes('registered')||m.includes('exists'))return 'Este correo ya está en nuestro registro. Toca "Ya tengo cuenta" arriba y entra con tu contraseña.'; if(m.includes('fetch')||m.includes('network')||m.includes('failed'))return 'No hay conexión con el servidor. Revisa tu internet e intenta de nuevo.'; if(m.includes('password'))return 'La contraseña debe tener al menos 6 caracteres'; if(m.includes('confirm'))return 'Confirma tu correo antes de entrar'; return 'No se pudo completar. Intenta de nuevo.';}
 async function registrar(e){
   e.preventDefault();
