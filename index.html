@@ -1370,7 +1370,7 @@ function pedirFlota(e){
 const CONTACTO={
   waUSA:'16893392098', waUSAtxt:'+1 (689) 339-2098',
   waVE:'584248946670', waVEtxt:'+58 424-894 6670',
-  correo:'hola@importa2.app',
+  correo:'hola@importa2.app', correoUSA:'anyi@importa2.app', correoVE:'ana@importa2.app', correoAdmin:'administracion@importa2.app',
   instagram:'https://www.instagram.com/importa2desdeusa/',
   facebook:'https://www.facebook.com/1491245120732616',
   tiktok:'https://www.tiktok.com/@importa2desdeusa',
@@ -1405,7 +1405,7 @@ function pintarContacto(){
     <div class="h"><h2>WhatsApp</h2></div>${bloqueWA()}
     <div class="h" style="margin-top:22px"><h2>Síguenos</h2></div>${bloqueRedes()}
     <div class="h" style="margin-top:22px"><h2>Correo</h2></div>
-    <div class="clist"><a href="mailto:${CONTACTO.correo}"><span class="ci">${ICS.mail}</span><div><b>Escríbenos un correo</b><small>${CONTACTO.correo}</small></div><span class="arr">›</span></a></div>
+    <div class="clist">${[['Información general',CONTACTO.correo],['Estados Unidos',CONTACTO.correoUSA],['Venezuela',CONTACTO.correoVE],['Administración, pagos y facturas',CONTACTO.correoAdmin]].map(([t,m])=>`<a href="mailto:${m}"><span class="ci">${ICS.mail}</span><div><b>${t}</b><small>${m}</small></div><span class="arr">›</span></a>`).join('')}</div>
     <div class="h" style="margin-top:22px"><h2>Nuestras oficinas</h2></div>
     <div class="clist">
       <a href="${mapa('43 E 17th St, St. Cloud, FL 34769')}" target="_blank" rel="noopener"><span class="ci">${ICS.pin}</span><div><b>St. Cloud, Florida</b><small>43 E 17th St, St. Cloud, FL 34769</small></div><span class="arr">›</span></a>
