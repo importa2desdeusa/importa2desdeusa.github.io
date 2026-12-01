@@ -785,7 +785,8 @@ const COSTOS = {
   envioMargarita: 3399,    // envío a Margarita
   comisionSubasta: 0.075,  // arriba de $15,000 Copart e IAA cobran 7.5% (título no limpio, fondos seguros)
   broker: 500,             // broker de subasta, lo paga el cliente
-  seguroDev: 200           // seguro de devolución (subasta pública), opcional
+  seguroDev: 200,          // seguro de devolución (subasta pública), opcional
+  seguroEnvio: 0.01        // seguro del envío: 1% del valor del auto, va en el Pago 2
 };
 const WA = '16893392098';
 
@@ -1087,9 +1088,10 @@ function resumen(){
     const f={}; ['pCol1','pCol2','pVer','pTrac','pAnio','pMi','pNota','cPuja','cDest','cCiu'].forEach(k=>{const e=document.getElementById(k); if(e) f[k]=e.value;});
     const sub=c.cat!=='conces', puja=f.cPuja!=null?(+f.cPuja||0):(c.puja||0);
     if(c.cat==='publica'&&!puja){ toast('Escribe hasta cuánto quieres pujar'); const e=$('#cPuja'); if(e){e.focus();e.scrollIntoView({block:'center'});} return; }
-    const total=puja?puja+(sub?feeSubasta(puja)+COSTOS.broker:0)+(sub?COSTOS.servicioSubasta:COSTOS.servicioConces)+(f.cDest==='margarita'?COSTOS.envioMargarita:COSTOS.envioTierra):0;
     const envioK=f.cDest==='margarita'?COSTOS.envioMargarita:COSTOS.envioTierra;
-    carrito={c,f,pr:prefs(),puja,total,pago1:total?total-envioK:0,dest:f.cDest==='margarita'?'Margarita':f.cDest==='otra'?(f.cCiu||'otra ciudad'):'tierra firme',seg:(carrito&&carrito.c.id===c.id&&carrito.seg!=null?carrito.seg:c.cat==='publica'),ex:(carrito&&carrito.c.id===c.id?carrito.ex:[]),modo:(carrito&&carrito.c.id===c.id?carrito.modo:{})};
+    const segE=puja?Math.round(puja*COSTOS.seguroEnvio):0;
+    const total=puja?puja+(sub?feeSubasta(puja)+COSTOS.broker:0)+(sub?COSTOS.servicioSubasta:COSTOS.servicioConces)+envioK+segE:0;
+    carrito={c,f,pr:prefs(),puja,total,pago1:total?total-envioK-segE:0,pago2:total?envioK+segE:0,dest:f.cDest==='margarita'?'Margarita':f.cDest==='otra'?(f.cCiu||'otra ciudad'):'tierra firme',seg:(carrito&&carrito.c.id===c.id&&carrito.seg!=null?carrito.seg:c.cat==='publica'),ex:(carrito&&carrito.c.id===c.id?carrito.ex:[]),modo:(carrito&&carrito.c.id===c.id?carrito.modo:{})};
   }
   if(!carrito) return;
   marcar({r:1});
@@ -1101,12 +1103,12 @@ function resumen(){
       <div style="width:84px;height:62px;border-radius:10px;flex:none;background:#E9EDF3 ${c.img?`url(${c.img}?v=2) center/cover`:''}"></div>
       <div><b style="font-size:15px;color:var(--navy)">${c.an} ${c.marca} ${c.mod}</b><div style="font-size:12px;color:var(--muted);margin-top:2px">${c.cat==='publica'?'Subasta pública · lote '+c.lote:c.cat==='privada'?'Subasta privada · por encargo':'Concesionario · 0 km'}</div></div></div>
       ${k.pr?`<div style="font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.5"><b style="color:var(--navy)">Cómo la quieres:</b> ${esc(k.pr)}</div>`:''}
-      <div style="margin-top:12px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding-top:10px;font-size:13.5px"><span style="color:var(--muted)">Total estimado con envío a ${k.dest}${segM?' y seguro':''}</span><b style="font-size:17px;color:var(--navy);white-space:nowrap">${k.total?usd(k.totalF):'Se cotiza'}</b></div>
+      <div style="margin-top:12px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding-top:10px;font-size:13.5px"><span style="color:var(--muted)">Total estimado con envío y seguro a ${k.dest}</span><b style="font-size:17px;color:var(--navy);white-space:nowrap">${k.total?usd(k.totalF):'Se cotiza'}</b></div>
     </div>
     ${c.cat==='publica'?`<div class="box"><button type="button" class="svc ${k.seg?'on':''}" onclick="carrito.seg=!carrito.seg;resumen()"><div><b>Seguro de devolución · $${COSTOS.seguroDev}</b><small>Si el auto no está en las condiciones esperadas, se devuelve a la subasta y solo pierdes los $${COSTOS.seguroDev}. Opcional, te lo recomendamos.</small></div><span class="add">${k.seg?'✓ Incluido':'+ Agregar'}</span></button></div>`:''}
     ${k.pago1?`<div class="box"><h3>Cómo se paga</h3>
       <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:13.5px"><span><b style="color:var(--navy)">Pago 1 · tu auto</b><br><span style="color:var(--muted);font-size:12px">${c.cat==='conces'?'Precio de referencia: tu asesor te confirma el monto final':'Antes de pujar, por tu puja máxima'}</span></span><b style="font-size:17px;color:var(--navy);white-space:nowrap">${usd(k.pago1F)}</b></div>
-      <div style="font-size:12.5px;color:var(--muted);margin-top:8px">Pago 2 · envío y Pago 3 · aduana, cuando llegue cada etapa.</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:8px">${k.pago2?`<b style="color:var(--navy)">Pago 2 · envío y seguro del envío (1% del valor del auto): ${usd(k.pago2)}</b>, cuando tu auto esté listo para embarcar.<br>`:'Pago 2 · envío y seguro del envío, cuando tu auto esté listo para embarcar.<br>'}Pago 3 · aduana, cuando llegue esa etapa.</div>
       ${comoFunciona(c.cat)}
     </div>`:''}
     <div class="box"><h3>¿Quieres agregarle algo?</h3>
@@ -1148,11 +1150,13 @@ function calcular(){
   const dest=$('#cDest')?$('#cDest').value:'tierra'; if($('#cCiuBox')) $('#cCiuBox').style.display=dest==='otra'?'':'none';
   const envio=dest==='margarita'?COSTOS.envioMargarita:COSTOS.envioTierra;
   const compra=puja+com+serv+(sub?COSTOS.broker:0);
-  const total=compra+envio;
+  const segE=Math.round(puja*COSTOS.seguroEnvio);
+  const total=compra+envio+segE;
   $('#lines').innerHTML=`
     <div class="line"><span>Tu camioneta, comprada y lista para embarcar</span><b>${usd(compra)}</b></div>
     <div class="line"><span>Envío ${dest==='margarita'?'a Margarita':'a tierra firme'}</span><b>${usd(envio)}</b></div>
-    <div class="tot"><span>Total con el envío incluido</span><b>${usd(total)}</b></div>
+    <div class="line"><span>Seguro del envío (1% del valor del auto)</span><b>${usd(segE)}</b></div>
+    <div class="tot"><span>Total con el envío y el seguro incluidos</span><b>${usd(total)}</b></div>
     <div class="note">Incluye la compra de la camioneta${sub?', la comisión de la subasta, el broker':''} y toda nuestra gestión hasta que llega a Venezuela. <b>La nacionalización va aparte y no está incluida en este total:</b> puedes hacerla con tu propio agente aduanal, o pedir que la gestionemos nosotros. Si la quieres con nosotros, márcalo en tu orden de compra y te la cotizamos para tu camioneta, porque los montos de aduana cambian caso por caso.</div>`;
 }
 function copiar(t){ try{navigator.clipboard.writeText(t);toast('VIN copiado')}catch(e){toast(t)} }
@@ -1167,7 +1171,7 @@ function comprar(){
   const c=actual, ex=carrito.ex.map(id=>{const e=EXTRAS.find(x=>x.id===id); return e.n+' ('+((carrito.modo||{})[id]||MODOS[e.g][0])+')';});
   const cod='I2-'+Math.random().toString(36).slice(2,7).toUpperCase();
   const pr=carrito.pr;
-  if(sb&&usuario.uid){ sb.from('ordenes').insert({codigo:cod,vehiculo:`${c.an} ${c.marca} ${c.mod}`,detalle:{rubro:c.cat,lote:c.lote||'',vin:c.vin||'',precio:carrito.puja||null,total:carrito.totalF||carrito.total||null,pago1:carrito.pago1F||carrito.pago1||null,seguro:!!(carrito.c.cat==='publica'&&carrito.seg),destino:carrito.dest,prefs:pr,extras:ex,cliente:cNom,whatsapp:cWa,ciudad:cCiu}}).then(({error})=>{ if(error) toast('No se pudo guardar en línea: envíanos la orden por WhatsApp.'); }); }
+  if(sb&&usuario.uid){ sb.from('ordenes').insert({codigo:cod,vehiculo:`${c.an} ${c.marca} ${c.mod}`,detalle:{rubro:c.cat,lote:c.lote||'',vin:c.vin||'',precio:carrito.puja||null,total:carrito.totalF||carrito.total||null,pago1:carrito.pago1F||carrito.pago1||null,pago2:carrito.pago2||null,seguro:!!(carrito.c.cat==='publica'&&carrito.seg),destino:carrito.dest,prefs:pr,extras:ex,cliente:cNom,whatsapp:cWa,ciudad:cCiu}}).then(({error})=>{ if(error) toast('No se pudo guardar en línea: envíanos la orden por WhatsApp.'); }); }
   avisarAnyi('Nueva orden '+cod+' · '+`${c.an} ${c.marca} ${c.mod}`,{Orden:cod,'Vehículo':`${c.an} ${c.marca} ${c.mod}`,Rubro:c.cat==='publica'?'Subasta pública ('+c.sub+')':c.cat==='privada'?'Subasta privada (por encargo)':'Concesionario 0 km',Lote:c.lote||'',VIN:c.vin||'',Precio:carrito.puja?usd(carrito.puja):'Se cotiza','Seguro de devolución':carrito.c.cat==='publica'?(carrito.seg?'Sí ($200)':'No'):'—','Total estimado':carrito.total?usd(carrito.totalF||carrito.total)+' (envío a '+carrito.dest+')':'Se cotiza','Cómo la quiere':pr||'—',Servicios:ex.join(', ')||'—',Cliente:cNom,WhatsApp:cWa,Correo:usuario.mail||'','Vive en':cCiu});
   ordenes.unshift({cod,id:c.id,nom:`${c.an} ${c.marca} ${c.mod}`,ex,pr,paso:1,rubro:c.cat,pago1:carrito.pago1F||carrito.pago1||0,montoOk:false,pago:null,fecha:new Date().toLocaleDateString('es-VE')}); guardar();
   toast('Orden '+cod+' creada. Tu asesor te escribe por WhatsApp.');
