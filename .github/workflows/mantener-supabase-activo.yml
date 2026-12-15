@@ -1,0 +1,23 @@
+# Despertador diario: hace una consulta pequeña a la base de datos de Supabase
+# del app Importa2 para que el plan gratis no la pause por inactividad.
+name: Mantener Supabase activo
+
+on:
+  schedule:
+    - cron: "17 13 * * *"   # todos los días, 8:17 a. m. hora de Florida
+  workflow_dispatch:         # botón para correrlo a mano
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar la base de datos
+        env:
+          SUPABASE_URL: https://qgwvrtcoyjwjshgzhrau.supabase.co
+          SUPABASE_KEY: sb_publishable_PM6WQeZvIvzA9tRkbmZrWw_UQo-natU
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" \
+            "$SUPABASE_URL/rest/v1/perfiles?select=id&limit=1" \
+            -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY")
+          echo "Respuesta de Supabase: $code"
+          test "$code" -lt 400
