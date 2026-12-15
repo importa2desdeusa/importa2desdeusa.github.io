@@ -1,11 +1,16 @@
 # Despertador diario: hace una consulta pequeña a la base de datos de Supabase
 # del app Importa2 para que el plan gratis no la pause por inactividad.
+# El día 1 de cada mes deja además una nota en el repositorio, para que
+# GitHub vea actividad y nunca apague esta tarea (lo hace a los 60 días sin cambios).
 name: Mantener Supabase activo
 
 on:
   schedule:
     - cron: "17 13 * * *"   # todos los días, 8:17 a. m. hora de Florida
   workflow_dispatch:         # botón para correrlo a mano
+
+permissions:
+  contents: write
 
 jobs:
   ping:
@@ -22,3 +27,18 @@ jobs:
           echo "Respuesta de Supabase: $code"; cat respuesta.txt; echo
           # Cualquier respuesta del servidor (aunque niegue el permiso) cuenta como actividad
           test "$code" -lt 500
+
+      - name: Nota mensual para que GitHub no apague la tarea
+
+        run: |
+          if [ "$(date -u +%d)" != "01" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            echo "Hoy no toca la nota mensual."; exit 0
+          fi
+          git clone --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" repo
+          cd repo
+          date -u +"Ultimo despertar: %Y-%m-%d %H:%M UTC" > .github/ultimo-despertar.txt
+          git config user.name "importa2desdeusa"
+          git config user.email "importa2desdeusa@gmail.com"
+          git add .github/ultimo-despertar.txt
+          git commit -m "Nota mensual del despertador de Supabase" || exit 0
+          git push
