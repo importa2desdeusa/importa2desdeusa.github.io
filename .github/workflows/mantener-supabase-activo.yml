@@ -16,8 +16,9 @@ jobs:
           SUPABASE_URL: https://qgwvrtcoyjwjshgzhrau.supabase.co
           SUPABASE_KEY: sb_publishable_PM6WQeZvIvzA9tRkbmZrWw_UQo-natU
         run: |
-          code=$(curl -s -o /dev/null -w "%{http_code}" \
+          code=$(curl -s -o respuesta.txt -w "%{http_code}" \
             "$SUPABASE_URL/rest/v1/perfiles?select=id&limit=1" \
             -H "apikey: $SUPABASE_KEY")
-          echo "Respuesta de Supabase: $code"
-          test "$code" -lt 400
+          echo "Respuesta de Supabase: $code"; cat respuesta.txt; echo
+          # Cualquier respuesta del servidor (aunque niegue el permiso) cuenta como actividad
+          test "$code" -lt 500
