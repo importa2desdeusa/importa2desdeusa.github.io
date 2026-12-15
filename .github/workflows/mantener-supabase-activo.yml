@@ -18,6 +18,6 @@ jobs:
         run: |
           code=$(curl -s -o /dev/null -w "%{http_code}" \
             "$SUPABASE_URL/rest/v1/perfiles?select=id&limit=1" \
-            -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY")
+            -H "apikey: $SUPABASE_KEY")
           echo "Respuesta de Supabase: $code"
           test "$code" -lt 400
