@@ -1,4 +1,4 @@
-# Despertador diario: hace una consulta pequeña a la base de datos de Supabase
+# Despertador: cada 4 horas hace varias consultas pequeñas a la base de datos de Supabase
 # del app Importa2 para que el plan gratis no la pause por inactividad.
 # El día 1 de cada mes deja además una nota en el repositorio, para que
 # GitHub vea actividad y nunca apague esta tarea (lo hace a los 60 días sin cambios).
@@ -6,7 +6,7 @@ name: Mantener Supabase activo
 
 on:
   schedule:
-    - cron: "17 13 * * *"   # todos los días, 8:17 a. m. hora de Florida
+    - cron: "17 */4 * * *"   # cada 4 horas, todos los días
   workflow_dispatch:         # botón para correrlo a mano
 
 permissions:
@@ -21,12 +21,14 @@ jobs:
           SUPABASE_URL: https://qgwvrtcoyjwjshgzhrau.supabase.co
           SUPABASE_KEY: sb_publishable_PM6WQeZvIvzA9tRkbmZrWw_UQo-natU
         run: |
-          code=$(curl -s -o respuesta.txt -w "%{http_code}" \
-            "$SUPABASE_URL/rest/v1/perfiles?select=id&limit=1" \
-            -H "apikey: $SUPABASE_KEY")
-          echo "Respuesta de Supabase: $code"; cat respuesta.txt; echo
-          # Cualquier respuesta del servidor (aunque niegue el permiso) cuenta como actividad
-          test "$code" -lt 500
+          # latido() es una función que solo devuelve la hora; no lee datos de clientes
+          for i in 1 2 3; do
+            code=$(curl -s --retry 3 --retry-delay 10 --retry-connrefused -o respuesta.txt -w "%{http_code}" \
+              -X POST "$SUPABASE_URL/rest/v1/rpc/latido" -H "apikey: $SUPABASE_KEY") || true
+            echo "Respuesta de Supabase: $code"; cat respuesta.txt || true; echo
+            test "$code" = "200"
+            sleep 5
+          done
 
       - name: Nota mensual para que GitHub no apague la tarea
 
