@@ -100,6 +100,7 @@ form{display:grid;gap:16px}.card{background:var(--bg);color:var(--ink);border-ra
 <ul class="que"><li>Llena el formulario con los datos completos.</li><li>Se abre WhatsApp con el mensaje listo. Solo tienes que enviarlo.</li><li>El equipo en Venezuela crea tu casillero y te confirma por ahí mismo.</li></ul></div>
 <form class="card" id="fCas" novalidate><h3>Crea tu casillero</h3>
 <label for="cNombre">Nombre de quien recibe<input id="cNombre" autocomplete="name" placeholder="Nombre completo"></label>
+<label for="cTelR">Teléfono de quien recibe<input id="cTelR" type="tel" placeholder="+58"></label>
 <label for="cCed">Cédula de identidad<input id="cCed" placeholder="V-12.345.678"></label>
 <label for="cDir">Dirección de entrega<input id="cDir" placeholder="Dirección completa en Venezuela"></label>
 <label for="cEnv">Nombre de quien envía<input id="cEnv" placeholder="Nombre completo"></label>
@@ -214,7 +215,7 @@ $('shops').innerHTML=[['SHEIN','https://us.shein.com'],['Temu','https://www.temu
 $('copiar').addEventListener('click',async()=>{const b=$('copiar');try{await navigator.clipboard.writeText(($('cNombre').value.trim()||'Tu nombre y apellido')+' Importa2\n43 E 17th St\nSt. Cloud, FL 34769\nEstados Unidos');b.textContent='Dirección copiada'}catch{b.textContent='Mantén presionado el texto para copiarlo'}setTimeout(()=>b.textContent='Copiar dirección',2500)});
 
 /* Casillero */
-const CAMPOS=[['cNombre','Nombre de quien recibe'],['cCed','Cédula de identidad'],['cDir','Dirección de entrega'],['cEnv','Nombre de quien envía'],['cTel','Teléfono de quien envía']];
+const CAMPOS=[['cNombre','Nombre de quien recibe'],['cTelR','Teléfono de quien recibe'],['cCed','Cédula de identidad'],['cDir','Dirección de entrega'],['cEnv','Nombre de quien envía'],['cTel','Teléfono de quien envía']];
 const cas=()=>{$('tagN').textContent=$('cNombre').value.trim()||'Tu nombre y apellido';
  $('cGo').href=wa('Hola, estoy creando un casillero de Importa2. Estos son mis datos:\n\n'+CAMPOS.map(c=>c[1]+': '+$(c[0]).value.trim()).join('\n'))};
 $('fCas').addEventListener('input',()=>{cas();$('cErr').textContent=''});$('fCas').addEventListener('submit',e=>e.preventDefault());
