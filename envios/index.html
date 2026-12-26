@@ -110,11 +110,12 @@ form{display:grid;gap:16px}.card{background:var(--bg);color:var(--ink);border-ra
 <style>
 .que{margin:24px 0 0;padding-left:22px;display:grid;gap:10px}.que li::marker{color:var(--gold)}
 .shops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:32px}
-.shops a{display:grid;place-content:center;justify-items:center;gap:4px;min-height:122px;border-radius:14px;background:var(--blue);color:#fff;text-decoration:none;font:600 27px Kanit,sans-serif}
-.shops a:hover{background:var(--deep)}.shops small{font:600 15px Figtree,sans-serif;color:#ffd05e}
+.shops a{display:grid;grid-template-rows:1fr auto;border-radius:14px;overflow:hidden;background:#fff;border:2px solid #0a2378;text-decoration:none}
+.shops span{display:grid;place-items:center;min-height:112px;padding:16px 20px}.shops img{display:block;width:100%;max-width:150px;height:62px;object-fit:contain}
+.shops small{background:#0a2378;color:#fff;text-align:center;font:600 15px Figtree,sans-serif;padding:10px}.shops a:hover small{background:var(--gold);color:#0b1a44}
 .tag .nom{background:var(--gold);border-radius:8px;padding:10px 14px;margin-top:6px}
 #tiendas .two{margin-top:48px}#tiendas .tag{margin:0;border:2px solid #0a2378;box-shadow:0 12px 0 var(--gold)}#tiendas .tag .btn{margin-top:18px;width:100%;background:#0a2378;color:#fff}#tiendas .tag .btn:hover{background:#1440c8}
-@media(max-width:820px){.shops{grid-template-columns:1fr 1fr}.shops a{min-height:96px}.shops a:first-child{grid-column:span 2}}
+@media(max-width:820px){.shops{grid-template-columns:1fr 1fr}.shops a:first-child{grid-column:span 2}}
 </style>
 <section class="band" id="tiendas"><div class="w"><h2>Entra a tu tienda y compra</h2><p class="lead">Toca una tienda para ir directo a su página.</p><div class="shops" id="shops"></div>
 <div class="two"><div><h3 style="font-size:30px">Lo más importante: el nombre</h3><p class="lead">En la casilla del nombre escribe siempre tu nombre, tu apellido e Importa2. Así el cartero entrega tu paquete en nuestra oficina y sabemos que es tuyo.</p><p class="lead">Por ejemplo: <b>Ana Pérez Importa2</b>. Si la tienda separa nombre y apellido, pon Importa2 después del apellido.</p></div>
@@ -209,7 +210,7 @@ $('faq').innerHTML=[
 ].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 
 /* Tiendas */
-$('shops').innerHTML=[['SHEIN','https://us.shein.com'],['Temu','https://www.temu.com'],['Walmart','https://www.walmart.com'],['Amazon','https://www.amazon.com'],['eBay','https://www.ebay.com']].map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}<small>Ir a la tienda</small></a>`).join('');
+$('shops').innerHTML=[['SHEIN','https://us.shein.com'],['Temu','https://www.temu.com'],['Walmart','https://www.walmart.com'],['Amazon','https://www.amazon.com'],['eBay','https://www.ebay.com']].map(s=>`<a href="${s[1]}" target="_blank" rel="noopener"><span><img src="tienda-${s[0].toLowerCase()}.webp" alt="${s[0]}"></span><small>Ir a la tienda</small></a>`).join('');
 $('copiar').addEventListener('click',async()=>{const b=$('copiar');try{await navigator.clipboard.writeText(($('cNombre').value.trim()||'Tu nombre y apellido')+' Importa2\n43 E 17th St\nSt. Cloud, FL 34769\nEstados Unidos');b.textContent='Dirección copiada'}catch{b.textContent='Mantén presionado el texto para copiarlo'}setTimeout(()=>b.textContent='Copiar dirección',2500)});
 
 /* Casillero */
