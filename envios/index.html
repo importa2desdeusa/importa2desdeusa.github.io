@@ -45,7 +45,7 @@ header .btn{min-height:44px;padding:6px 16px;font-size:16px}
 .hero h1{font-size:clamp(36px,5.8vw,64px);font-weight:700;font-style:italic;max-width:12em}
 .hero p{max-width:44ch;margin:16px 0 24px;font-size:19px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.hero svg{display:block;width:100%;height:clamp(250px,33vw,420px);margin-top:-8px}
+.hero{overflow:hidden}.hero svg{display:block;height:clamp(250px,33vw,420px);width:auto;aspect-ratio:1200/420;max-width:none;margin:0 0 0 50%;transform:translateX(-50%);overflow:visible}
 @keyframes sea{50%{transform:translateY(5px) rotate(.4deg)}}@keyframes fly{50%{transform:translate(16px,-6px)}}
 .ship{animation:sea 6s ease-in-out infinite;transform-origin:600px 340px}.plane{animation:fly 8s ease-in-out infinite}
 </style>
@@ -61,10 +61,10 @@ header .btn{min-height:44px;padding:6px 16px;font-size:16px}
 <defs><linearGradient id="hull" x2="0" y2="1"><stop stop-color="#1b50e0"/><stop offset="1" stop-color="#0a2378"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#1d63d8"/><stop offset="1" stop-color="#0a2378"/></linearGradient><radialGradient id="sun"><stop stop-color="#fff3c9"/><stop offset=".55" stop-color="#f9cf63"/><stop offset="1" stop-color="#f2b632"/></radialGradient></defs>
 <circle cx="820" cy="250" r="86" fill="url(#sun)"/>
 <g fill="#fff" opacity=".75"><path d="M330 120q8-28 40-24 16-26 46-10 34-6 34 26 24 2 20 20H318q-6-10 12-12Z"/><path d="M930 84q8-22 32-18 16-20 40-6 28-4 28 22 18 2 14 16H920q-4-12 10-14Z"/></g>
-<path d="M880 330q50-40 90-52 34-46 74-40 40-52 86-34 40-16 70 14v130H880Z" fill="#3f7fd6"/><path d="M960 336q50-48 96-44 46-36 84-22 34-12 60 6v70H960Z" fill="#2456b4"/>
-<path d="M0 330v-34q90-20 170 0 60 10 90 38Z" fill="#2456b4"/><g fill="none" stroke="#0a2378" stroke-width="7" stroke-linecap="round"><path d="M96 296q-4-60 12-110"/><path d="M108 186q-34-22-58 6M108 186q-20-36-52-30M108 186q34-24 60 4M108 186q16-36 50-32M108 186q30 0 40 34" stroke-width="9"/></g>
+<path d="M880 330q50-40 90-52 34-46 74-40 40-52 86-34 40-16 70 14 50 0 76 40 60 6 124 72Z" fill="#3f7fd6"/><path d="M960 336q50-48 96-44 46-36 84-22 34-12 60 6 60 14 110 60Z" fill="#2456b4"/>
+<path d="M-190 334Q-70 288 40 288q80-6 130 8 60 10 90 38Z" fill="#2456b4"/><g fill="none" stroke="#0a2378" stroke-width="7" stroke-linecap="round"><path d="M96 296q-4-60 12-110"/><path d="M108 186q-34-22-58 6M108 186q-20-36-52-30M108 186q34-24 60 4M108 186q16-36 50-32M108 186q30 0 40 34" stroke-width="9"/></g>
 <g class="plane"><path d="M500 92q-10-12 14-14l112-8q30 0 42 14-12 12-42 13l-100 3q-18 0-26-8Z" fill="#fff"/><path d="M500 92q14 9 26 8l100-3q30-1 42-13-14 6-60 7Z" fill="#c4d6f8"/><path d="M506 82 488 48h18l28 30Z" fill="#f2b632"/><path d="m574 94-34 44h20l52-46Z" fill="#dbe6fc"/><path d="m584 76-20-30h14l34 28Z" fill="#c4d6f8"/></g>
-<rect y="326" width="1200" height="94" fill="url(#sea)"/>
+<rect x="-3000" y="326" width="7200" height="94" fill="url(#sea)"/>
 <g class="ship"><g stroke="#8a5a22" stroke-width="1.5">
 <path fill="#d9a35f" d="M452 214h74v68h-74zM530 226h62v56h-62zM596 206h76v76h-76zM466 156h58v56h-58zM530 172h54v52h-54zM604 152h60v52h-60zM486 108h50v46h-50z"/></g>
 <path fill="#b97f3e" d="M508 214h18v68h-18zM578 226h14v56h-14zM654 206h18v76h-18zM510 156h14v56h-14zM572 172h12v52h-12zM650 152h14v52h-14zM524 108h12v46h-12z"/>
@@ -73,7 +73,7 @@ header .btn{min-height:44px;padding:6px 16px;font-size:16px}
 <path d="M684 166h72v116h-72z" fill="#fff"/><path d="M740 166h16v116h-16z" fill="#c4d6f8"/><path d="M676 156h88v14h-88z" fill="#f2b632"/><path d="M692 180h44v18h-44z" fill="#0a2378"/><path d="M694 212h12v12h-12zM714 212h12v12h-12zM694 238h12v12h-12zM714 238h12v12h-12z" fill="#1440c8"/><path d="M706 118h26v38h-26z" fill="#1440c8"/><path d="M706 128h26v9h-26z" fill="#f2b632"/>
 <path d="M398 280h424l-46 74q-6 10-18 10H452q-14 0-20-12Z" fill="url(#hull)"/><path d="M398 280h424l-7 12H404Z" fill="#fff"/><path d="M424 338h362l-10 16q-6 10-18 10H452q-14 0-20-12Z" fill="#f2b632"/>
 <text x="600" y="326" text-anchor="middle" fill="#fff" font-family="Kanit,sans-serif" font-style="italic" font-weight="700" font-size="32">Importa<tspan fill="#f2b632">2</tspan></text></g>
-<path d="M0 362q50-16 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0v58H0Z" fill="#0f3aa8"/><path d="M0 388q50-14 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0v32H0Z" fill="#0a2378"/>
+<path d="M-3000 362q50-16 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0V480H-3000Z" fill="#0f3aa8"/><path d="M-3000 388q50-14 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0V480H-3000Z" fill="#0a2378"/>
 <g fill="#fff" font-family="Kanit,sans-serif" font-size="26" font-weight="600" text-anchor="middle"><text x="196" y="286">Florida</text><text x="1060" y="318">Venezuela</text></g></svg>
 </section>
 
