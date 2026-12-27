@@ -8,8 +8,8 @@
 if(/access_token=|type=recovery|error_code=|error=/.test(location.hash)||/[?&](code|token_hash)=/.test(location.search))location.replace('/carros/'+location.search+location.hash);</script>
 <meta name="description" content="Carros, camionetas, compras online y envíos desde Estados Unidos a Venezuela. Escoge qué quieres recibir.">
 <link rel="canonical" href="https://importa2.app/">
-<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#06123c">
-<link rel="icon" type="image/png" href="/img/favicon.png?v=3"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#06123c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Importa2">
+<link rel="icon" type="image/png" href="/img/app-64.png"><link rel="apple-touch-icon" href="/img/app-180.png">
 <meta property="og:type" content="website"><meta property="og:title" content="Importa2: ¿Qué quieres recibir en Venezuela?"><meta property="og:description" content="Carros, camionetas, compras online y envíos desde Estados Unidos."><meta property="og:image" content="https://importa2.app/envios/compartir.jpg"><meta property="og:url" content="https://importa2.app/"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,600;1,700&family=Figtree:wght@400;600;700&display=swap">
@@ -24,7 +24,7 @@ h1,h2,h3{font-family:Kanit,system-ui,sans-serif;line-height:1.08;margin:0;text-w
 header{position:sticky;top:0;z-index:5;background:var(--navy)}
 header .w{display:flex;align-items:center;justify-content:space-between;gap:8px 32px;min-height:66px}
 header img{display:block;height:42px;width:auto}
-nav{display:flex;gap:8px}
+nav{display:flex;gap:8px;margin-left:auto}header .ins{order:3;margin:0;min-height:44px;padding:4px 16px;border:0;font:700 15px Figtree,system-ui,sans-serif;cursor:pointer}.ins:hover{background:#ffcb57}
 nav a{display:grid;place-items:center;min-height:44px;padding:0 16px;color:#fff;text-decoration:none;font-weight:600;border-radius:8px}
 nav a:hover{background:var(--blue)}
 .hola{padding:clamp(10px,2.4vw,30px) 0 clamp(16px,2.4vw,28px);text-align:center}
@@ -46,7 +46,7 @@ h1{font-size:clamp(29px,4.6vw,52px);font-weight:700;font-style:italic}
 .of>div{display:grid;grid-template-rows:auto 1fr auto;align-items:center;justify-items:center;text-align:center}.of .btn{background:var(--deep);color:#fff;margin-top:14px;width:min(100%,220px);justify-content:center}
 footer{padding:26px 0;color:#cfdbff;font-size:15px}
 @media(max-width:700px){
-header .w{display:block;padding-top:8px}header img{height:34px;margin:auto}nav{justify-content:space-between;gap:0}nav a{padding:0 10px}
+header .w{flex-wrap:wrap;gap:0;padding-top:8px}header img{height:34px}nav{flex-basis:100%;order:4}nav{justify-content:space-between;gap:0}nav a{padding:0 10px}
 .txt{padding:16px 14px 20px;gap:8px;grid-template-rows:auto 1fr auto;align-content:stretch}.txt h2{font-size:clamp(23px,6.2vw,34px);max-width:7.5em}.txt p{font-size:16px;line-height:1.4}
 .txt .btn{width:100%;justify-content:center;text-align:center;padding:8px 6px;font-size:16px;line-height:1.2}.of{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}.of>:last-child{grid-column:span 2}.of p,.of ul{font-size:15px;line-height:1.35}.of li span{display:block}.of li+li{margin-top:6px}.of .btn{padding:8px 14px;font-size:16px}}
 @media(max-width:385px){.of{gap:28px 10px}.of h3{font-size:20px;white-space:nowrap}.of p,.of ul{font-size:14px}}
@@ -55,6 +55,7 @@ header .w{display:block;padding-top:8px}header img{height:34px;margin:auto}nav{j
 </head>
 <body>
 <header><div class="w"><a href="#inicio" aria-label="Importa2, inicio"><img src="/envios/nombre.webp" alt="Importa2" width="169" height="42"></a>
+<button class="btn ins" id="instPill" type="button" onclick="abrirInstalar()">Instalar app</button>
 <nav aria-label="Principal"><a href="/carros/">Carros</a><a href="/envios/">Envíos</a><a href="#contacto">Contacto</a><a href="/carros/#perfil">Perfil</a></nav></div></header>
 <main id="inicio">
 <div class="hola w"><h1>¿Qué quieres recibir en Venezuela?</h1></div>
@@ -71,6 +72,7 @@ header .w{display:block;padding-top:8px}header img{height:34px;margin:auto}nav{j
 </div></div></section>
 </main>
 <footer><div class="w">Importa2. Carros, compras y envíos desde Estados Unidos a Venezuela.</div></footer>
+<script src="/instalar.js"></script>
 <script>if('serviceWorker' in navigator&&location.hostname==='importa2.app')navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{});</script>
 </body>
 </html>

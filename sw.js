@@ -1,5 +1,5 @@
 // Importa2: permite instalar el app; siempre busca lo más nuevo y, sin señal, usa lo último guardado
-const CACHE='importa2-v6';
+const CACHE='importa2-v7';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
