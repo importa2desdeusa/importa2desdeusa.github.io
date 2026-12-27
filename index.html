@@ -42,13 +42,14 @@ h1{font-size:clamp(29px,4.6vw,52px);font-weight:700;font-style:italic}
 #contacto h2{font-size:clamp(28px,3.6vw,42px);font-weight:600}
 .of{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .of h3{font-size:22px;font-weight:600;margin-bottom:6px}.of a:not(.btn){color:var(--blue);font-weight:600;display:inline-block;padding:8px 0}
-.of>div{display:grid;align-content:start;justify-items:center;text-align:center}.of .btn{background:var(--deep);color:#fff;margin-top:14px;width:min(100%,220px);justify-content:center}
+.of ul{list-style:none;margin:0;padding:0;text-align:left}.of li{position:relative;padding-left:16px}.of li::before{content:"";position:absolute;left:0;top:.45em;width:8px;height:8px;border-radius:50%;background:var(--gold)}.of>:last-child{grid-template-rows:none!important;align-items:start!important}
+.of>div{display:grid;grid-template-rows:auto 1fr auto;align-items:center;justify-items:center;text-align:center}.of .btn{background:var(--deep);color:#fff;margin-top:14px;width:min(100%,220px);justify-content:center}
 footer{padding:26px 0;color:#cfdbff;font-size:15px}
 @media(max-width:700px){
 header .w{display:block;padding-top:8px}header img{height:34px;margin:auto}nav{justify-content:space-between;gap:0}nav a{padding:0 10px}
 .txt{padding:16px 14px 20px;gap:8px;grid-template-rows:auto 1fr auto;align-content:stretch}.txt h2{font-size:clamp(23px,6.2vw,34px);max-width:7.5em}.txt p{font-size:16px;line-height:1.4}
-.txt .btn{width:100%;justify-content:center;text-align:center;padding:8px 6px;font-size:16px;line-height:1.2}.of{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}.of>:last-child{grid-column:span 2}.of p{font-size:15px}.of .btn{padding:8px 14px;font-size:16px}}
-@media(max-width:385px){.of{gap:28px 10px}.of h3{font-size:20px;white-space:nowrap}.of p{font-size:14px}}
+.txt .btn{width:100%;justify-content:center;text-align:center;padding:8px 6px;font-size:16px;line-height:1.2}.of{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}.of>:last-child{grid-column:span 2}.of p,.of ul{font-size:15px;line-height:1.35}.of li span{display:block}.of li+li{margin-top:6px}.of .btn{padding:8px 14px;font-size:16px}}
+@media(max-width:385px){.of{gap:28px 10px}.of h3{font-size:20px;white-space:nowrap}.of p,.of ul{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -65,7 +66,7 @@ header .w{display:block;padding-top:8px}header img{height:34px;margin:auto}nav{j
 </div>
 <section id="contacto"><div class="w"><div class="of">
 <div><h3>Estados Unidos</h3><p>43 E 17th St<br>St. Cloud, FL 34769</p><a class="btn" href="https://wa.me/16893392098" target="_blank" rel="noopener">WhatsApp</a></div>
-<div><h3>Venezuela</h3><p>Atamo Sur, Margarita<br>Chaguaramos, Caracas</p><a class="btn" href="https://wa.me/584248946670" target="_blank" rel="noopener">WhatsApp</a></div>
+<div><h3>Venezuela</h3><ul><li>Atamo Sur, <span>Margarita</span></li><li>Los Chaguaramos, <span>Caracas</span></li></ul><a class="btn" href="https://wa.me/584248946670" target="_blank" rel="noopener">WhatsApp</a></div>
 <div><h3>Correo y redes</h3><a href="mailto:hola@importa2.app">hola@importa2.app</a><a href="https://www.instagram.com/importa2desdeusa/" target="_blank" rel="noopener">Instagram @importa2desdeusa</a></div>
 </div></div></section>
 </main>
