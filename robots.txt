@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://importa2.app/sitemap.xml
