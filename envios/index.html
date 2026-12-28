@@ -155,7 +155,7 @@ form{display:grid;gap:16px}.card{background:var(--bg);color:var(--ink);border-ra
 <label for="kVal">Valor de la compra en dólares<input id="kVal" type="number" inputmode="decimal" min="0" step="any" value="100"></label>
 <label for="kDest">Estado de destino<select id="kDest"></select></label></form>
 <div class="res"><h2>Lo que cuesta llevarla a casa</h2><p class="lead">Escribe las medidas de tu caja. Si todavía estás por comprar, usa las que aparecen en la página del producto.</p>
-<dl id="kDet"></dl><div class="big" id="kTot" aria-live="polite"></div><p id="kMsg" style="margin:10px 0 20px"></p><a class="btn" id="kGo" href="https://wa.me/584248946670" target="_blank" rel="noopener">Pedir mi cotización</a></div></div>
+<dl id="kDet"></dl><div class="big" id="kTot" aria-live="polite"></div><p id="kMsg" style="margin:10px 0 12px"></p><p id="kNota" style="margin:0 0 20px"><b>Nota:</b> ciertos artículos llevan un cargo adicional en la aduana. Si tienes alguna duda, consulta con nuestro equipo de atención al cliente.</p><a class="btn" id="kGo" href="https://wa.me/584248946670" target="_blank" rel="noopener">Pedir mi cotización</a></div></div>
 
 </div></section>
 
@@ -178,12 +178,10 @@ form{display:grid;gap:16px}.card{background:var(--bg);color:var(--ink);border-ra
 
 <script>
 {
-/* ===== TARIFAS: llenar aquí en enero. null = todavía sin tarifa ===== */
+/* ===== TARIFAS (28 dic 2026, Ana Belén). Precio por destino; "resto" es el resto de Venezuela ===== */
 const TARIFAS={
-  aereo:{precio:null,minimo:null,divisorVolumetrico:null}, // precio por libra; divisor en pulgadas, si cobran peso volumétrico
-  maritimo:{precio:null,minimo:null},                      // precio por pie cúbico
-  seguro:null,                                             // % del valor de la compra
-  entrega:{}                                               // recargo por estado, ej. {"Zulia":5}
+  aereo:{minimo:60,precio:{"Distrito Capital":5.5,"Nueva Esparta":8,resto:7}},   // por libra
+  maritimo:{minimo:100,precio:{"Nueva Esparta":45,resto:40}}                      // por pie cúbico, impuestos de puerto incluidos
 };
 const VE='584248946670',$=i=>document.getElementById(i),wa=t=>'https://wa.me/'+VE+'?text='+encodeURIComponent(t);
 const ic=d=>`<svg viewBox="0 0 56 56" fill="none" stroke="var(--link)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${d}</svg>`,G='stroke="#e0a11c"';
@@ -238,18 +236,18 @@ $('fCas').addEventListener('submit',async e=>{e.preventDefault();
  b.disabled=false;b.textContent='Crear mi casillero gratuito'});
 
 /* Calculadora */
-$('kDest').innerHTML='Amazonas,Anzoátegui,Apure,Aragua,Barinas,Bolívar,Carabobo,Cojedes,Delta Amacuro,Distrito Capital,Falcón,Guárico,La Guaira,Lara,Mérida,Miranda,Monagas,Nueva Esparta,Portuguesa,Sucre,Táchira,Trujillo,Yaracuy,Zulia'.split(',').map(s=>`<option${s==='Distrito Capital'?' selected':''}>${s}</option>`).join('');
+$('kDest').innerHTML='Amazonas,Anzoátegui,Apure,Aragua,Barinas,Bolívar,Carabobo,Cojedes,Delta Amacuro,Distrito Capital,Falcón,Guárico,La Guaira,Lara,Mérida,Miranda,Monagas,Nueva Esparta,Portuguesa,Sucre,Táchira,Trujillo,Yaracuy,Zulia'.split(',').map(s=>`<option value="${s}"${s==='Distrito Capital'?' selected':''}>${s}${{'Distrito Capital':' (Caracas)','Nueva Esparta':' (Margarita)'}[s]||''}</option>`).join('');
 const num=i=>Math.max(0,parseFloat($(i)?.value)||0),usd=n=>'$'+n.toFixed(2),r2=n=>(Math.round(n*100)/100).toString();
 const calc=()=>{const via=$('vMar').checked?'maritimo':'aereo',T=TARIFAS[via],a=via==='aereo';
  const peso=num('kPeso'),vol=num('kL')*num('kA')*num('kH'),pies=vol/1728,val=num('kVal'),dest=$('kDest').value;
- const precio=T.precio,min=T.minimo||0,seg=TARIFAS.seguro||0;
- const cobro=a?Math.max(peso,T.divisorVolumetrico?vol/T.divisorVolumetrico:0):pies;
+ const precio=T.precio[dest]??T.precio.resto,cobro=a?peso:pies;
  const L=[['Peso',r2(peso)+' lb'],['Volumen',r2(pies)+' pies cúbicos'],['Destino',dest]];
  const listo=a?peso>0:vol>0;let total=null;
- if(precio!=null&&listo){const flete=Math.max(cobro*precio,min),s=val*seg/100,ent=TARIFAS.entrega[dest]||0;total=flete+s+ent;L.push(['Flete '+(a?'aéreo':'marítimo'),usd(flete)]);if(s)L.push(['Seguro',usd(s)]);if(ent)L.push(['Entrega en '+dest,usd(ent)])}
+ L.push(['Tarifa '+(a?'aérea':'marítima'),usd(precio)+(a?' por libra':' por pie cúbico')]);
+ if(listo){const f=cobro*precio;total=Math.max(f,T.minimo);if(f<T.minimo)L.push(['Tarifa mínima',usd(T.minimo)])}
  $('kDet').innerHTML=L.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('');
- $('kTot').textContent=total!=null?usd(total):listo?'Pide tu precio':a?'Escribe el peso':'Escribe las medidas';
- $('kMsg').textContent=total!=null?'Estimado del envío. Confirmamos el monto al recibir y medir tu caja.':listo?'Envíanos estas medidas y te respondemos con el precio.':'Con ese dato calculamos tu envío.';
+ $('kTot').textContent=total!=null?usd(total):a?'Escribe el peso':'Escribe las medidas';
+ $('kMsg').textContent=total!=null?(a?'Estimado del envío aéreo. ':'Estimado del envío marítimo, con los impuestos de puerto incluidos. ')+'Confirmamos el monto al recibir y medir tu caja.':'Con ese dato calculamos tu envío.';
  $('kGo').href=wa(`Hola Importa2, quiero cotizar un envío ${a?'aéreo':'marítimo'}.\n\nPeso: ${r2(peso)} lb\nMedidas: ${num('kL')} x ${num('kA')} x ${num('kH')} pulgadas (${r2(pies)} pies cúbicos)\nValor: ${usd(val)}\nDestino: ${dest}${total!=null?'\nEstimado de la web: '+usd(total):''}`)};
 $('calculadora').addEventListener('input',calc);cas();calc();
 }
